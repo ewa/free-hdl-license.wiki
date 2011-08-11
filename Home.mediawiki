@@ -1,3 +1,36 @@
-=Home=
-
 Welcome to the Free HDL License project wiki!  I expect most discussion and development to take place here.  Please edit and comment freely, ''but'' only if you agree to your changes and additions being governed by the project's license, currently described in the [https://github.com/ewa/free-hdl-license/blob/master/README.mediawiki README] file.
+
+==Why==
+
+HDL designs are conceptually like software source code:  They're a
+human-readable format for expressing functionality, which is mechanically
+converted into a format which more directly implements that function.  If the
+design is being used with reconfigurable hardware (e.g. an FPGA), the
+synthesized bitfile is loaded an run much like ordinary software in a
+stored-program computer.  While they might embody some technique protected by
+patent law, the designs themselves are protected by copyright. 
+
+There are enough differences, though, that I'm not sure how well the common
+existing free software licenses (or other software licenses) map to HDL
+designs.  Words like "compile," "link," "library," "object code," and "header
+file" don't translate exactly.  In general, HDL designs can be used to make
+either reconfigurable logic device bitfiles or permanently-fixed hardware.
+When the end product is an ASIC, the software thought model (and licenses) may
+not apply as well.
+
+The goal of this project is to identify clarifications or improvements which
+would be helpful for licensing Free Software in HDL forms.
+
+==Issues==
+===Different Uses of Code===
+A chunk of HDL code seems to have (at least) the following possible destinies:
+* It's compiled into a simulation model to be run on a general-purpose computer.  This is clearly software, and the end user is a programmer/designer working on something which either incorporates or interacts with your design.
+* It's compiled (synthesized) into a "bit file" and run on an FPGA/CLPD device. This seems like software to me, and the end user is the person with the FPGA-based device.
+* It's used to make a physical chip.  In this case, there's a series of mechanical and human transformations between the HDL code and the final "soft" specification (e.g. GDS or OASIS files), which is then used to build the chip.  I don't know how far down this chain copyright law logically extends.  Equally important, I don't know what rights a Free Software HDL designer would ''want'' to apply in this case. (See discussion at [http://www.linuxtoday.com/news_story.php3?ltsn=1999-06-22-005-05-NW-LF Stallman1994], [http://eandt.theiet.org/magazine/2011/03/profile-richard-stallman.cfm Stallman2011], [http://emoglen.law.columbia.edu/publications/berlin-keynote.html Moglen2004], and the background links below).
+
+==Helpful Background==
+* OpenCores [http://opencores.org/forum,Other,0,3533 forum discussion of LGPL]
+* OpenCores essay "[http://opencores.org/articles,1243319436 Open Source for Hardware]" 
+* TAPR [http://www.tapr.org/ohl.html Open Hardware License (OHL)]
+* Technocrat [http://technocrat.net/d/2007/2/5/14355/ forum discussion of OHL], grep for RTL and HDL
+* Article "[http://www.tapr.org/Ackermann_Open_Source_Hardware_Article_2009.pdf Toward Open Source Hardware]" 
