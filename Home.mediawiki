@@ -1,3 +1,3 @@
 =Home=
 
-Welcome to the Free HDL License project wiki!  I expect most discussion and development to take place here.  Please edit and comment freely, ''but'' only if you agree to your changes and additions being governed by the project's license, currently described in the README file.
+Welcome to the Free HDL License project wiki!  I expect most discussion and development to take place here.  Please edit and comment freely, ''but'' only if you agree to your changes and additions being governed by the project's license, currently described in the [https://github.com/ewa/free-hdl-license/blob/master/README.mediawiki README] file.
