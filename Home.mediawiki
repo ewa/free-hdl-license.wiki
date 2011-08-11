@@ -28,6 +28,19 @@ A chunk of HDL code seems to have (at least) the following possible destinies:
 * It's compiled (synthesized) into a "bit file" and run on an FPGA/CLPD device. This seems like software to me, and the end user is the person with the FPGA-based device.
 * It's used to make a physical chip.  In this case, there's a series of mechanical and human transformations between the HDL code and the final "soft" specification (e.g. GDS or OASIS files), which is then used to build the chip.  I don't know how far down this chain copyright law logically extends.  Equally important, I don't know what rights a Free Software HDL designer would ''want'' to apply in this case. (See discussion at [http://www.linuxtoday.com/news_story.php3?ltsn=1999-06-22-005-05-NW-LF Stallman1994], [http://eandt.theiet.org/magazine/2011/03/profile-richard-stallman.cfm Stallman2011], [http://emoglen.law.columbia.edu/publications/berlin-keynote.html Moglen2004], and the background links below).
 
+===Different Processes and Terminology===
+
+The HDL and CPU programming processes are decent analogues, but it's not perfect.  This may not matter if you want to treat all derivative works identically.  It probably does matter, though, for LGPL-like licenses where it matters ''how'' the derived work uses your work.
+
+* Compile ≈ Synthesize (and place and route, ...)
+* Executable, Binary ≈ Design, Bit File, Chip
+* Library ≈ Core (?)
+* Link ≈ ?
+* Source Code ≈ HDL Design
+* Object Code ≈ net list, EDIF, ??
+* Hardware design often includes manual editing of intermediate steps between the highest-level HDL and the final product, blurring the source code / object code distinction a bit.
+
+
 ==Helpful Background==
 * OpenCores [http://opencores.org/forum,Other,0,3533 forum discussion of LGPL]
 * OpenCores essay "[http://opencores.org/articles,1243319436 Open Source for Hardware]" 
