@@ -42,12 +42,12 @@ The HDL and CPU programming processes are decent analogues, but it's not perfect
 
 ===License Compatibility===
 
-* If we produce a new license, or an addendum / clarification to be used with existing licenses, how 
+* If we produce a new license, or an addendum / clarification to be used with existing licenses, how do we make it possible (and when is it appropriate) to combine code under this new license with code under existing licenses?
 
 ==Helpful Background==
 * OpenCores [http://opencores.org/forum,Other,0,3533 forum discussion of LGPL]
 * OpenCores essay "[http://opencores.org/articles,1243319436 Open Source for Hardware]" 
 * TAPR [http://www.tapr.org/ohl.html Open Hardware License (OHL)]
 * Technocrat [http://technocrat.net/d/2007/2/5/14355/ forum discussion of OHL], grep for RTL and HDL
-* Article "[http://www.tapr.org/Ackermann_Open_Source_Hardware_Article_2009.pdf Toward Open Source Hardware]"
+* John Ackermann's article "[http://www.tapr.org/Ackermann_Open_Source_Hardware_Article_2009.pdf Toward Open Source Hardware]"
 * [http://www.openpatents.org/ OpenPatents.org] Discussion of [http://www.openpatents.org/discussions/archives/opl-discuss.0001/msg00004.html OpenIP / OpenIPCore] idea.  I've seen several mentions of the this proposed or actual license from ca. 2000, but it seems to have disappeared from the web. 
