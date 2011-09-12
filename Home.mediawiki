@@ -50,4 +50,5 @@ The HDL and CPU programming processes are decent analogues, but it's not perfect
 * TAPR [http://www.tapr.org/ohl.html Open Hardware License (OHL)]
 * Technocrat [http://technocrat.net/d/2007/2/5/14355/ forum discussion of OHL], grep for RTL and HDL
 * John Ackermann's article "[http://www.tapr.org/Ackermann_Open_Source_Hardware_Article_2009.pdf Toward Open Source Hardware]"
+* CERN [http://www.ohwr.org/projects/cernohl/wiki Open Hardware License]
 * [http://www.openpatents.org/ OpenPatents.org] Discussion of [http://www.openpatents.org/discussions/archives/opl-discuss.0001/msg00004.html OpenIP / OpenIPCore] idea.  I've seen several mentions of the this proposed or actual license from ca. 2000, but it seems to have disappeared from the web. 
