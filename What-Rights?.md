@@ -1,6 +1,9 @@
 # Rights #
 
-What rights should a Free HDL license confer?  I see three main (related) reasons why this might be different from normal Free Software:
+What rights should a Free HDL license confer?  
+
+## Differences from Software ##
+I see three main (related) reasons why this might be different from normal Free Software:
 
 1.  For a most software, the intended "consumer" of the code is the end user.  I suspect this is almost never true of HDL "cores."  Rather, most of these are meant to be used by other designers.  
 
@@ -19,3 +22,5 @@ What rights should a Free HDL license confer?  I see three main (related) reason
 1. May this code be used in a derivative work which includes proprietary components?  (Think Xilinx Core Generator cores)
 
 1. May this code be used to synthesize hardware?  If the design of the hardware is available under suitable license terms, but it's still impractical for the end-user to change it or make their own, is that free enough?
+
+1. What about non-functional code (e.g. "verification IP").  In the software realm, testing tools are typically fairly separate from the code under test.  A lot of HDL tests work by compiling the test code and code under test into a single simulation executable and then running it.  Does a developer incur any obligations by combining her functional code with someone else's free test code (or vice-versa)?
