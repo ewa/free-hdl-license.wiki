@@ -8,6 +8,8 @@ What rights should a Free HDL license confer?  I see three main (related) reason
 
 3.  Computers can (and generally do) run a variety of programs with different license terms.  These programs are sufficiently separate that there's a clear conceptual difference between having two programs on the same computer and making a new program incorporating them.  It's not clear whether (or how) such a distinction would be made for components running on an FPGA or ASIC.
 
+## Implications ##
+
 1.  The *end user*'s freedom is an important value in the Free Software community.  If we consider that important, we may need to place a comparatively higher burden on the designer who wishes to use a free core.  Is it OK to fix a free core in an ASIC?  If a free core is used in an FPGA design, do we require the hardware in which it is used to support re-programming? 
 
 ## Questions ##
