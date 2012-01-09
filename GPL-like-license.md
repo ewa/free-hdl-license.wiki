@@ -1,6 +1,8 @@
-# GNU GPL-like HDL License
+GNU GPL-like HDL License
+========================
 
-Draft 0.1
+**Draft 0.1 Not for actual use yet!  Just some ideas!**
+
 
 This license incorporates the Free Software Foundation (FSF) General
 Public License version 3 (GPL), which can be found for the moment at
