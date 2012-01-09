@@ -59,3 +59,8 @@ GPL3 license, except for the following changes:
   3. The user has both the rights and practical means to remove the
   differently-licensed work without losing the functionality of the
   covered work.
+
+* Under "Additional Terms" (Section 7), you may _additionally_
+  supplement this license with terms:
+  * Requiring that any user product containing or embodying the
+  covered work _must_ be user-modifiable.
