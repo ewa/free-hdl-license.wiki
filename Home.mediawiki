@@ -55,3 +55,8 @@ The HDL and CPU programming processes are decent analogues, but it's not perfect
 
 ==Related==
 * Julius Baxter recently announced a draft Open Hardware Description License ([http://juliusbaxter.net/ohdl/ OHDL]) in the context of the OpenRISC project!
+
+==Licenses!==
+Here are a couple of work-in-progress licenses:
+* [[GPL-like-license]]
+* [[LGPL-like-license]]
