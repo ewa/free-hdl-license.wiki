@@ -2,24 +2,12 @@ Welcome to the Free HDL License project wiki!  I expect most discussion and deve
 
 ==Why==
 
-HDL designs are conceptually like software source code:  They're a
-human-readable format for expressing functionality, which is mechanically
-converted into a format which more directly implements that function.  If the
-design is being used with reconfigurable hardware (e.g. an FPGA), the
-synthesized bitfile is loaded an run much like ordinary software in a
-stored-program computer.  While they might embody some technique protected by
-patent law, the designs themselves are protected by copyright. 
+HDL designs are conceptually like software source code: They're a human-readable format for expressing functionality, which is mechanically converted into a format which more directly implements that function. If the design is being used with reconfigurable hardware (e.g. an FPGA), the synthesized bitfile is loaded an run much like ordinary software in a stored-program computer.  While they might embody some technique protected by patent law, the designs themselves are protected by copyright.
 
-There are enough differences, though, that I'm not sure how well the common
-existing free software licenses (or other software licenses) map to HDL
-designs.  Words like "compile," "link," "library," "object code," and "header
-file" don't translate exactly.  In general, HDL designs can be used to make
-either reconfigurable logic device bitfiles or permanently-fixed hardware.
-When the end product is an ASIC, the software thought model (and licenses) may
-not apply as well.
+There are enough differences, though, that I'm not sure how well the common existing free software licenses (or other software licenses) map to HDL designs.  Words like "compile," "link," "library," "object code," and "header file" don't translate exactly.  In general, HDL designs can be used to make either reconfigurable logic device bitfiles or permanently-fixed hardware.
+When the end product is an ASIC, the software thought model (and licenses) may not apply as well.
 
-The goal of this project is to identify clarifications or improvements which
-would be helpful for licensing Free Software in HDL forms.
+The goal of this project is to identify clarifications or improvements which would be helpful for licensing Free Software in HDL forms.
 
 ==Issues==
 ===Different Uses of Code===
@@ -46,12 +34,12 @@ The HDL and CPU programming processes are decent analogues, but it's not perfect
 
 ==Helpful Background==
 * OpenCores [http://opencores.org/forum,Other,0,3533 forum discussion of LGPL]
-* OpenCores essay "[http://opencores.org/articles,1243319436 Open Source for Hardware]" 
+* OpenCores essay "[http://opencores.org/articles,1243319436 Open Source for Hardware]"
 * TAPR [http://www.tapr.org/ohl.html Open Hardware License (OHL)]
 * Technocrat [http://technocrat.net/d/2007/2/5/14355/ forum discussion of OHL], grep for RTL and HDL
 * John Ackermann's article "[http://www.tapr.org/Ackermann_Open_Source_Hardware_Article_2009.pdf Toward Open Source Hardware]"
 * CERN [http://www.ohwr.org/projects/cernohl/wiki Open Hardware License]
-* [http://www.openpatents.org/ OpenPatents.org] Discussion of [http://www.openpatents.org/discussions/archives/opl-discuss.0001/msg00004.html OpenIP / OpenIPCore] idea.  I've seen several mentions of the this proposed or actual license from ca. 2000, but it seems to have disappeared from the web. 
+* [http://www.openpatents.org/ OpenPatents.org] Discussion of [http://www.openpatents.org/discussions/archives/opl-discuss.0001/msg00004.html OpenIP / OpenIPCore] idea.  I've seen several mentions of the this proposed or actual license from ca. 2000, but it seems to have disappeared from the web.
 
 ==Related==
 * Julius Baxter recently announced a draft Open Hardware Description License ([http://juliusbaxter.net/ohdl/ OHDL]) in the context of the OpenRISC project!
