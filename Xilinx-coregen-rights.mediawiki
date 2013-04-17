@@ -1,0 +1,36 @@
+'''''Snapshot in progress!'''''
+
+One major class of proprietary cores used in HDL designs are those
+provided by FPGA vendors.
+
+== License Text ==
+
+Here is the license text from Xilinx's
+[http://www.xilinx.com/support/documentation/sw_manuals/end-user-license-agreement.txt end user license], Section 3.A.3 (retrieved April 17, 2013):
+
+:(3)	Distributable Components License.
+:
+:A.	Certain Definitions.  "Distributable Component(s)" means those files supplied by Xilinx that are contained within certain Software tools (such as in EDK, Core Generator and System Generator) and that are identified by Xilinx in such tool or its associated documentation as either (a) an IP core (or a LogiCORE product), which is designed for use in programming functionality onto a Xilinx Device (hereafter a "Core"), or (b) a software driver (or a device driver), which is designed for use in enabling a Xilinx Device to interoperate with other independent software programs such as an operating system (hereafter a "Driver").  Distributable Components may be supplied by Xilinx in either (y) source code form, such as a Core provided in VHDL or Verilog form or a Driver provided in C language source form (hereafter "Modifiable Form"), or (z) a format other than source code, such as a Core provided in netlist form or encrypted netlist form or a Driver provided in complied object code form (hereafter "Restricted Form").  For purposes of clarity, a "Core" as used herein includes only a "Core" provided by Xilinx in the Software tools listed above at no additional charge, and not any fee-based LogiCORE products which are licensed separately under other agreements.
+:
+:B.	Modification Rights.  For Distributable Components supplied by Xilinx in Modifiable Form, Licensee may modify such Distributable Components, provided that such modifications are limited to enabling such Distributable Components to, in the case of a Core, program only a Xilinx Device, and in the case of a Driver, enable only a Xilinx Device to interoperate with other independent software programs such as an operating system.  Licensee shall have no right to modify a Distributable Component that is supplied by Xilinx in a Restricted Form. 
+:
+:C.	Distribution Rights.  Licensee may distribute Distributable Components (including when modified per Section 3(a)(3)B (Modification Rights) above), provided that either (a) such Distributable Components have been converted into a machine executable form, such as in the case of a Core, a Bitstream, and in the case of a Driver, in compiled object code form; or (b) the recipient thereof has a valid license from Xilinx to use the same Software.  In all cases Distributable Components shall be distributed only for use to program a Xilinx Device.
+
+== Use ==
+
+Ideally, the development process with such cores looks like this:
+<tt><pre>
+                  License
+                    |
+ +-----------+      V        +-------------+                                         +-------------+
+ |XCO file   |--->Coregen--> |  HDL files  |---> Synthesis-->  ....  ----> Bitgen -> | "Bitstream" |
+ |(user spec)|               | (generated) |       ^             2                   | (generated) |
+ |    0      |               |      1      |       |                                 |      4      |
+ +-----------+               +-------------+       |                                 +-------------+
+                                                   |
+ +-----------------+                               |
+ | Other HDL files |-------------------------------+
+ | (user-written)  |
+ |       3         |
+ +-----------------+
+</pre></tt>
