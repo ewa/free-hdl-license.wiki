@@ -1,3 +1,4 @@
+
 '''''Snapshot in progress!'''''
 
 One major class of proprietary cores used in HDL designs are those
@@ -12,7 +13,7 @@ Here is the license text from Xilinx's
 :
 :A.	Certain Definitions.  "Distributable Component(s)" means those files supplied by Xilinx that are contained within certain Software tools (such as in EDK, Core Generator and System Generator) and that are identified by Xilinx in such tool or its associated documentation as either (a) an IP core (or a LogiCORE product), which is designed for use in programming functionality onto a Xilinx Device (hereafter a "Core"), or (b) a software driver (or a device driver), which is designed for use in enabling a Xilinx Device to interoperate with other independent software programs such as an operating system (hereafter a "Driver").  Distributable Components may be supplied by Xilinx in either (y) source code form, such as a Core provided in VHDL or Verilog form or a Driver provided in C language source form (hereafter "Modifiable Form"), or (z) a format other than source code, such as a Core provided in netlist form or encrypted netlist form or a Driver provided in complied object code form (hereafter "Restricted Form").  For purposes of clarity, a "Core" as used herein includes only a "Core" provided by Xilinx in the Software tools listed above at no additional charge, and not any fee-based LogiCORE products which are licensed separately under other agreements.
 :
-:B.	Modification Rights.  For Distributable Components supplied by Xilinx in Modifiable Form, Licensee may modify such Distributable Components, provided that such modifications are limited to enabling such Distributable Components to, in the case of a Core, program only a Xilinx Device, and in the case of a Driver, enable only a Xilinx Device to interoperate with other independent software programs such as an operating system.  Licensee shall have no right to modify a Distributable Component that is supplied by Xilinx in a Restricted Form. 
+:B.	Modification Rights.  For Distributable Components supplied by Xilinx in Modifiable Form, Licensee may modify such Distributable Components, provided that such modifications are limited to enabling such Distributable Components to, in the case of a Core, program only a Xilinx Device, and in the case of a Driver, enable only a Xilinx Device to interoperate with other independent software programs such as an operating system.  Licensee shall have no right to modify a Distributable Component that is supplied by Xilinx in a Restricted Form.
 :
 :C.	Distribution Rights.  Licensee may distribute Distributable Components (including when modified per Section 3(a)(3)B (Modification Rights) above), provided that either (a) such Distributable Components have been converted into a machine executable form, such as in the case of a Core, a Bitstream, and in the case of a Driver, in compiled object code form; or (b) the recipient thereof has a valid license from Xilinx to use the same Software.  In all cases Distributable Components shall be distributed only for use to program a Xilinx Device.
 
@@ -20,9 +21,9 @@ Here is the license text from Xilinx's
 
 Ideally, the development process with such cores looks like this:
 <tt><pre>
-                  License
-                    |
- +-----------+      V        +-------------+                                         +-------------+
+                  License a                                              License b
+                    |                                                        |
+ +-----------+      V        +-------------+                                 V       +-------------+
  |XCO file   |--->Coregen--> |  HDL files  |---> Synthesis-->  ....  ----> Bitgen -> | "Bitstream" |
  |(user spec)|               | (generated) |       ^             2                   | (generated) |
  |    0      |               |      1      |       |                                 |      4      |
@@ -34,3 +35,65 @@ Ideally, the development process with such cores looks like this:
  |       3         |
  +-----------------+
 </pre></tt>
+
+As I read the license text -- and I believe Xilinx agrees <ref>Based on discussion with Adam Covington, who worked with Xilinx on licensing code for the NetFPGA project under the GNU GPL.  This should not be considered an official statement from Adam, Stanford, or Xilinx.</ref>-- the associated rights are as follows:
+
+* The developer has all rights to 0 and 3 (even though a Xilinx tool may have been used to generate 0).
+* Xilinx claims some legal rights w/r/t 1, 2, and 4.
+* Xilinx permits the developer to modify but not distribute 1 and 2.
+* Xilinx licenses the developer to distribute 4 ''but'' only for the purposes of programming a Xilinx device.
+
+The restriction on 4 doesn't have much practical effect, since the
+generated bitstream is really only useful for programming a specific
+Xilinx chip.  It might, however, limit otherwise-legitimate activities like reverse-engineering.
+
+Under ideal circumstances, the restrictions on 1 and 2 are slightly inconvenient.  In particular, in typical development work flow, the files in 1 will be explicitly included ''as source files'' in the project.  A developer who wishes to share his or her source code therefore has to go out of his or her way to identify and exclude such files before sharing.
+
+===Modifying Derived Files===
+
+The previous paragraphs talk about the "ideal" case. In practice, it's
+very common to have to manually edit the generated files, as drawn
+below.
+
+<tt><pre>
+                 License a                       ------------------------------ 
+                    |                           /                              \
+ +-----------+      V        +-------------+    v             +-----------+    |
+ |XCO file   |--->Coregen--> |  HDL files  |------> Edit ---> | HDL files | ---+--> Synthesis-->  .... 
+ |(user spec)|               | (generated) |                  | (modified)|              ^          2 
+ |    0      |               |      1.a    |                  |    1.b    |              |
+ +-----------+               +-------------+                  +-----------+              |
+                                                                                         |
+ +-----------------+                                                                     |
+ | Other HDL files |---------------------------------------------------------------------+
+ | (user-written)  |
+ |       3         |
+ +-----------------+
+</pre></tt>
+
+This creates a significant problem for sharing source code.  The
+modified files in 1.b are presumably restricted by Xilinx's license
+terms, but they are necessary parts of the design's source code, and
+cannot be automatically generated from the freely-distributable 0.
+
+The best solution  I can think of is for the developer to share
+''differences'' (e.g. patch files) between the modified and generated
+code.  In principle, such differences would consist solely of the
+developer's original contribution, and the copyright holder for 1.a
+should have no reason to object to their distribution.  That being
+said, I suspect that this is not cut-and-dried:  Normal difference
+files contain portions of the original file to indicate what is to be
+replaced.  It's easy to imagine a difference format that does not
+(e.g. by referring to positions in the original file without including
+any of its text, or by storing a checksum of the original text instead
+of the text itself) but this might still be a derived work in the eyes
+of the law<ref>These also introduce technical concerns.  Most
+basically, defining a new format would generally break compatibility
+with existing tools.  Also, tools like "patch" use the text from the
+original file to make the desired change even when the "new original"
+file differs slightly from the "original original."  Without this
+functionality, any variation in the generated HDL files could break
+the patching process.</ref>.
+
+=Notes=
+<references />
