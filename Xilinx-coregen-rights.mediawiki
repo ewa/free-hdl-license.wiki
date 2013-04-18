@@ -1,6 +1,3 @@
-
-'''''Snapshot in progress!'''''
-
 One major class of proprietary cores used in HDL designs are those
 provided by FPGA vendors.
 
@@ -51,9 +48,7 @@ Under ideal circumstances, the restrictions on 1 and 2 are slightly inconvenient
 
 ===Modifying Derived Files===
 
-The previous paragraphs talk about the "ideal" case. In practice, it's
-very common to have to manually edit the generated files, as drawn
-below.
+The previous paragraphs talk about the "ideal" case. In practice, it's very common to have to manually edit the generated files, as drawn below.
 
 <tt><pre>
                  License a                       ------------------------------ 
@@ -71,29 +66,11 @@ below.
  +-----------------+
 </pre></tt>
 
-This creates a significant problem for sharing source code.  The
-modified files in 1.b are presumably restricted by Xilinx's license
-terms, but they are necessary parts of the design's source code, and
-cannot be automatically generated from the freely-distributable 0.
+This creates a significant problem for sharing source code.  The modified files in 1.b are presumably restricted by Xilinx's license terms, but they are necessary parts of the design's source code, and cannot be automatically generated from the freely-distributable 0.
 
-The best solution  I can think of is for the developer to share
-''differences'' (e.g. patch files) between the modified and generated
-code.  In principle, such differences would consist solely of the
-developer's original contribution, and the copyright holder for 1.a
-should have no reason to object to their distribution.  That being
-said, I suspect that this is not cut-and-dried:  Normal difference
-files contain portions of the original file to indicate what is to be
-replaced.  It's easy to imagine a difference format that does not
-(e.g. by referring to positions in the original file without including
-any of its text, or by storing a checksum of the original text instead
-of the text itself) but this might still be a derived work in the eyes
-of the law<ref>These also introduce technical concerns.  Most
-basically, defining a new format would generally break compatibility
-with existing tools.  Also, tools like "patch" use the text from the
-original file to make the desired change even when the "new original"
-file differs slightly from the "original original."  Without this
-functionality, any variation in the generated HDL files could break
-the patching process.</ref>.
+The best solution I can think of is for the developer to share ''differences'' (e.g. patch files) between the modified and generated code.  In principle, such differences would consist solely of the developer's original contribution, and the copyright holder for 1.a should have no reason to object to their distribution.  That being said, I suspect that this is not cut-and-dried: Normal difference files contain portions of the original file to indicate what is to be replaced.  It's easy to imagine a difference format that does not (e.g. by referring to positions in the original file without including any of its text, or by storing a checksum of the original text instead of the text itself) but this might still be a derived work in the eyes of the law<ref>These also introduce technical concerns.  Most basically, defining a new format would generally break compatibility with existing tools.  Also, tools like "patch" use the text from the original file to make the desired change even when the "new original" file differs slightly from the "original original."  Without this functionality, any variation in the generated HDL files could break the patching process.</ref>.
 
-=Notes=
+I think the best solution is to work with core vendors to find a solution which they'll explicitly allow.  When the core vendor is also the FPGA vendor (e.g. Xilinx), it seems to me that they have every incentive to support this:  A growing free-HDL ecosystem is a growing FPGA customer base.  (They might not think the additional demand will be worth their trouble, but at least it's positive).
+
+==Notes==
 <references />
