@@ -1,9 +1,11 @@
 One major class of proprietary cores used in HDL designs are those
-provided by FPGA vendors.
+provided by FPGA or structured ASIC vendors.  This page mostly discusses Xilinx licensing, just because that's what I have the most experience with.
+
+= Xilinx Licenses =
 
 == License Text ==
 
-Here is the license text from Xilinx's
+Here is what I believe to be the main relevant license text from Xilinx's
 [http://www.xilinx.com/support/documentation/sw_manuals/end-user-license-agreement.txt end user license], Section 3.A.3 (retrieved April 17, 2013):
 
 :(3)	Distributable Components License.
@@ -72,5 +74,44 @@ The best solution I can think of is for the developer to share ''differences'' (
 
 I think the best solution is to work with core vendors to find a solution which they'll explicitly allow.  When the core vendor is also the FPGA vendor (e.g. Xilinx), it seems to me that they have every incentive to support this:  A growing free-HDL ecosystem is a growing FPGA customer base.  (They might not think the additional demand will be worth their trouble, but at least it's positive).
 
-==Notes==
+= Altera Licenses =
+
+Altera is the second largest<ref>See [http://www.fpgadeveloper.com/2011/07/list-and-comparison-of-fpga-companies.html List and comparison of FPGA companies] on fpgadeveloper.com.</ref> manufacturer of FPGA devices. I haven't personally worked with their software, but I imagine the issues to be generally similar.
+
+== License Text ==
+Relevant clauses seem to be spread throughout Altera's [http://www.altera.com/common/legal/leg-megacore_lic.html MegaCore Function License Agreement] (retrieved April 18, 2013).  I've reproduced what appear to be key ones below:
+
+:1.6 “Licensed Products” means Altera Device(s) in which the MegaCore Function, in whole or part, or, if applicable, as modified by Licensee or Contractor under this Agreement, are implemented pursuant to the terms of this Agreement.
+:
+:1.7“Licensee” means You.
+:
+:1.8 “MegaCore Function” means one or more design files, including simulation models (such as VHDL and Verilog HDL, Quartus simulation, Matlab, Simulink, etc.) and other models, each of which may be provided in encrypted source code or object code formats, where each design file implements or supports the implementation of a specific logic function into an Altera Device.“MegaCore Function” expressly excludes the components, files, or portions that are subject to the applicable license agreement(s) set forth in the License.txt file.
+...
+:2.License to the Deliverables:
+:
+:2.1 Subject to the terms and conditions of this Agreement and unless Licensee has acquired the MegaCore Function through Altera’s OpenCore Plus Evaluation Program, Altera grants to Licensee a non-transferable and non-sublicensable (except as expressly set forth herein), non-exclusive, perpetual, royalty-free, and world-wide license to:
+:
+:(a)design with, parameterize, compile, route, and generate programming files and netlists with the Deliverables for implementation in Altera Devices; and
+:
+:(b)if the Licensed File Format is “Source Code”, modify and create derivative works, in whole or in part, of the Deliverables for implementation in Altera Devices; and
+:
+:(c)program Altera Devices with the Deliverables; and
+...
+:(f)if the Licensee Type is “End User”, manufacture or have manufactured, distribute or have distributed, sell or have sold, or otherwise market or have marketed products containing one or more Licensed Products.
+...
+:2.7 All Intellectual Property embodied in the Deliverables, including enhancements, corrections, improvements, modified versions, or derivative works thereof, in whole or in part, that is created, conceived, or first reduced to practice (a) solely by or on behalf of Altera, (b) solely by or on behalf of Licensee, or (c) by Altera and Licensee jointly shall be the sole and exclusive property of Altera Corporation or its subsidiaries.
+...
+:4.License Grant to Altera
+:
+:4.1 If Licensee provides Altera with comments or suggestions for the modification, correction, improvement, or enhancement of (a) the Deliverables, (b) any Confidential Information disclosed by Altera to Licensee, or (c) Altera products that may embody such Confidential Information, then Licensee grants to Altera a nonexclusive, irrevocable, worldwide, royalty-free license, including the right to sublicense Altera licensees and customers, under Licensee’s Intellectual Property, the right to use and disclose such comments or suggestions in any manner Altera chooses and to display, perform, copy, have copied, make, have made, use, sell, offer to sell, have sold, and otherwise dispose of Altera’s and its sublicensees’ products embodying such comments in any manner and via any media Altera chooses, but without reference to the source of such comments and/or suggestions.
+
+==Thoughts==
+
+The situation seems similar to that of the Xilinx license:
+1. Altera claims rights to all works derived from their Deliverables.
+2. Those derived works would include developers' modifications to Altera-derived source code.
+3. Those derived works would include binary files generated generated by combining Altera's code with the developer's code.
+4. The developer's rights to both type of derived files are only specifically for use in programming Altera devices.
+
+=Notes=
 <references />
