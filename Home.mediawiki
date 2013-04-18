@@ -41,6 +41,12 @@ Many (maybe most?) significant FPGA designs involve some proprietary cores from 
 
 * If we produce a new license, or an addendum / clarification to be used with existing licenses, how do we make it possible (and when is it appropriate) to combine code under this new license with code under existing licenses?
 
+===Different Legal Frameworks=== 
+
+Disclaimer!  I believe the following to be correct, but it's only my lay interpretation.  
+
+Software licenses (free or otherwise) are based almost entirely on copyright law.  Almost any conceivable use of an electronic file is considered copying, at least under U.S. law, meaning that a would-be user needs to (a) have a license and (b) comply with its terms in order to be legal.  While this is still true for the HDL files describing a design, the acts of manufacturing a device based on the design, or using such a device, are not subject to copyright.  Open hardware licenses attempt to work around this by either licensing patent rights (when they exist) or by attaching future obligations on developed hardware to the copyright license of a hardware ''design''.  I don't claim to understand the subtleties here, but the high-level point is that a copyright license may not give the licensor the same leverage as it does for software.
+
 ==Helpful Background==
 * OpenCores [http://opencores.org/forum,Other,0,3533 forum discussion of LGPL]
 * OpenCores essay "[http://opencores.org/articles,1243319436 Open Source for Hardware]"
@@ -48,6 +54,7 @@ Many (maybe most?) significant FPGA designs involve some proprietary cores from 
 * Technocrat [http://technocrat.net/d/2007/2/5/14355/ forum discussion of OHL], grep for RTL and HDL
 * John Ackermann's article "[http://www.tapr.org/Ackermann_Open_Source_Hardware_Article_2009.pdf Toward Open Source Hardware]"
 * CERN [http://www.ohwr.org/projects/cernohl/wiki Open Hardware License]
+* Andrew Katz' article "[http://www.ifosslr.org/ifosslr/article/view/69/131 Towards a Functional Licence for Open Hardware]" critiquing the CERN and TAPR licenses.
 * [http://www.openpatents.org/ OpenPatents.org] Discussion of [http://www.openpatents.org/discussions/archives/opl-discuss.0001/msg00004.html OpenIP / OpenIPCore] idea.  I've seen several mentions of the this proposed or actual license from ca. 2000, but it seems to have disappeared from the web.
 
 ==Related==
