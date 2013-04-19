@@ -33,7 +33,7 @@ The HDL and CPU programming processes are decent analogues, but it's not perfect
 Many (maybe most?) significant FPGA designs involve some proprietary cores from the FPGA vendor.  It's not immediately clear when and to what extent such cores are appropriate for a "free" design:  
 
 * In many cases, these cores are the vendor's intended way of interacting with specialized on-chip resources; these are logically analogous to device drivers in the software world.  In general, it seems like a design using such cores should be OK: The underlying FPGA chip is intrinsically proprietary; using a proprietary HDL layer to interact with it doesn't seem to further reduce the user's freedom. Common free software licenses allow a free program to depend on a non-free OS and drivers.  There are two "gotchas" here, though:
-** The proprietary licenses for those components need to be compatible with free distribution of the combined program. See e.g. [[Xilinx Coregen Rights]].
+** The proprietary licenses for those components need to be compatible with free distribution of the combined program. See e.g. [[Vendor core rights]].
 ** FPGA vendors do not necessarily license all cores alike: In particular, owning a particular FPGA chip and having a license for the minimal software necessary to generate "bitfiles" for that chip does not generally imply a having a license for all the applicable cores.
 * In other cases, proprietary cores are much more like libraries in software -- they perform some non-hardware-related processing task.  This seems trickier.
 
