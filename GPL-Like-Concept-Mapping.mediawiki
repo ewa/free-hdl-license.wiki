@@ -1,0 +1,21 @@
+This is a first draft of trying to map software-centric terminology and norms from licenses like the GNU GPL to HDL programs.  I'm taking the GPL3 as a starting point.
+
+= Definitions =
+
+== System Libraries  ==
+Defined in [http://www.gnu.org/licenses/gpl-3.0-standalone.html#section1 Section 1] of the GPL3.
+* Not considered part of the corresponding source of the work.
+* Need not be included when conveying the object code ([http://www.gnu.org/licenses/gpl-3.0-standalone.html#section6 Section 6], paragraph 2)
+
+== Corresponding Sources ==
+Defined in [http://www.gnu.org/licenses/gpl-3.0-standalone.html#section1 Section 1] of the GPL3.
+* Key point:  For any GPL-covered executable, these are what you're obligated to release.
+* Includes everything needed to "generate, install, ... run ... and to modify the work".
+** Excludes [[#System Libraries]], '''general-purpose tools''', '''generally available free programs''' which are '''used unmodified''' and '''not part of the work'''.
+** Includes '''shared libraries''' and '''dynamically-linked subprograms''' that the work is '''specifically designed to require'''.
+
+== Aggregate ==
+Defined in [http://www.gnu.org/licenses/gpl-3.0-standalone.html#section5 Section 5].
+* Key point: A covered work may be compiled (in the non-programming sense) with other "separate and independent works" on a storage or distribution medium without the combination as a whole, or those other works being bound by the license.
+
+
